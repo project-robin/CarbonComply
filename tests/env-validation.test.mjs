@@ -61,3 +61,18 @@ test("validateRuntimeEnv blocks test keys for production deployment contexts", (
   assert.equal(result.valid, false);
   assert.ok(result.errors.some((error) => error.includes("Production deployment")));
 });
+
+test("validateRuntimeEnv allows production deployment with override flag", () => {
+  const result = validateRuntimeEnv({
+    ...BASE_ENV,
+    NODE_ENV: "production",
+    VERCEL_ENV: "production",
+    ALLOW_TEST_AUTH_KEYS_IN_PRODUCTION: "true",
+  });
+  assert.equal(result.valid, true);
+  assert.ok(
+    result.warnings.some((warning) =>
+      warning.includes("ALLOW_TEST_AUTH_KEYS_IN_PRODUCTION=true")
+    )
+  );
+});
