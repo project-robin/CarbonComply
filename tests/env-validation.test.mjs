@@ -88,7 +88,21 @@ test("validateRuntimeEnv blocks non-convex host for deployment environments", ()
   assert.equal(result.valid, false);
   assert.ok(
     result.errors.some((error) =>
-      error.includes("NEXT_PUBLIC_CONVEX_URL must point to a Convex deployment host")
+      error.includes("NEXT_PUBLIC_CONVEX_URL must point to a Convex client deployment host")
+    )
+  );
+});
+
+test("validateRuntimeEnv blocks convex.site URL for NEXT_PUBLIC_CONVEX_URL", () => {
+  const result = validateRuntimeEnv({
+    ...BASE_ENV,
+    NEXT_PUBLIC_CONVEX_URL: "https://woozy-viper-568.eu-west-1.convex.site",
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(
+    result.errors.some((error) =>
+      error.includes("NEXT_PUBLIC_CONVEX_URL must be a Convex client URL")
     )
   );
 });
