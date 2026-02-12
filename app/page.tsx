@@ -1,3 +1,4 @@
+import { auth } from "@clerk/nextjs/server";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,9 +14,15 @@ import {
   Award,
 } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { LANDING_PRICING_FEATURES } from "@/lib/product-config.mjs";
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const { userId } = await auth();
+  if (userId) {
+    redirect("/dashboard");
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
       {/* Navbar */}
