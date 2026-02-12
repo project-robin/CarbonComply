@@ -76,3 +76,19 @@ test("validateRuntimeEnv allows production deployment with override flag", () =>
     )
   );
 });
+
+test("validateRuntimeEnv blocks non-convex host for deployment environments", () => {
+  const result = validateRuntimeEnv({
+    ...BASE_ENV,
+    VERCEL_ENV: "production",
+    NEXT_PUBLIC_CONVEX_URL: "https://darling-javelin-2.clerk.accounts.dev",
+    ALLOW_TEST_AUTH_KEYS_IN_PRODUCTION: "true",
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(
+    result.errors.some((error) =>
+      error.includes("NEXT_PUBLIC_CONVEX_URL must point to a Convex deployment host")
+    )
+  );
+});
