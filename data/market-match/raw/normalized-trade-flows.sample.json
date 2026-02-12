@@ -1,0 +1,94 @@
+{
+  "asOf": "2026-01-31",
+  "sources": [
+    {
+      "name": "TradeStat India (Department of Commerce)",
+      "url": "https://tradestat.commerce.gov.in/meidb/cntcomq.asp",
+      "lastRefreshedAt": "2026-01-21"
+    },
+    {
+      "name": "Eurostat Comext",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_esms.htm",
+      "lastRefreshedAt": "2026-01-31"
+    },
+    {
+      "name": "EU CBAM Guidance",
+      "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+      "lastRefreshedAt": "2026-02-01"
+    }
+  ],
+  "rows": [
+    {
+      "country": "Germany",
+      "productCategory": "steel",
+      "hsCode": "7208",
+      "annualDemandTonnes": 280000,
+      "cbamExposure": "high",
+      "buyerCluster": "Industrial Flat Steel Processors",
+      "buyerType": "Tier-1 Components",
+      "marginBand": "6-9%",
+      "preferredCertifications": ["ISO14064", "LCA"],
+      "preferredIndianPorts": ["west"]
+    },
+    {
+      "country": "Italy",
+      "productCategory": "aluminium",
+      "hsCode": "7604",
+      "annualDemandTonnes": 175000,
+      "cbamExposure": "high",
+      "buyerCluster": "Aluminium Extrusion Importers",
+      "buyerType": "Building & Mobility OEM",
+      "marginBand": "7-10%",
+      "preferredCertifications": ["ISO14064", "EPD"],
+      "preferredIndianPorts": ["west", "south"]
+    },
+    {
+      "country": "Netherlands",
+      "productCategory": "fertilizers",
+      "hsCode": "3102",
+      "annualDemandTonnes": 240000,
+      "cbamExposure": "high",
+      "buyerCluster": "Fertilizer Feedstock Traders",
+      "buyerType": "Commodity Traders",
+      "marginBand": "4-7%",
+      "preferredCertifications": ["LCA"],
+      "preferredIndianPorts": ["west"]
+    },
+    {
+      "country": "France",
+      "productCategory": "cement",
+      "hsCode": "2523",
+      "annualDemandTonnes": 215000,
+      "cbamExposure": "high",
+      "buyerCluster": "Cement & Clinker Buyers",
+      "buyerType": "Construction Materials",
+      "marginBand": "5-8%",
+      "preferredCertifications": ["ISO14064"],
+      "preferredIndianPorts": ["west", "south"]
+    },
+    {
+      "country": "Spain",
+      "productCategory": "ceramics",
+      "hsCode": "6907",
+      "annualDemandTonnes": 110000,
+      "cbamExposure": "medium",
+      "buyerCluster": "Ceramics Distribution Networks",
+      "buyerType": "Regional Wholesalers",
+      "marginBand": "8-12%",
+      "preferredCertifications": ["EPD"],
+      "preferredIndianPorts": ["west", "south"]
+    },
+    {
+      "country": "Belgium",
+      "productCategory": "chemicals",
+      "hsCode": "2815",
+      "annualDemandTonnes": 132000,
+      "cbamExposure": "high",
+      "buyerCluster": "Specialty Chemical Importers",
+      "buyerType": "Industrial Chemistry",
+      "marginBand": "7-11%",
+      "preferredCertifications": ["ISO14064", "LCA"],
+      "preferredIndianPorts": ["west"]
+    }
+  ]
+}

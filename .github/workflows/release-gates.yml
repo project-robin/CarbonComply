@@ -1,0 +1,74 @@
+name: Release Gates
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: release-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  NEXT_PUBLIC_CONVEX_URL: "https://example.convex.cloud"
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_ZGFybGluZy1qYXZlbGluLTIuY2xlcmsuYWNjb3VudHMuZGV2JA"
+  CLERK_SECRET_KEY: "sk_test_abcdefghijklmnopqrstuvwxyz"
+  CLERK_JWT_ISSUER_DOMAIN: "https://darling-javelin-2.clerk.accounts.dev"
+
+jobs:
+  quality:
+    name: Lint + Typecheck + Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+
+  build_and_artifacts:
+    name: Build + Artifact Validation
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:artifacts
+
+  e2e_smoke:
+    name: E2E Smoke
+    runs-on: ubuntu-latest
+    needs: build_and_artifacts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:e2e:smoke
+
+  security:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run security:audit
