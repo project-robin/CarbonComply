@@ -15,6 +15,12 @@ test("Content Security Policy allows Clerk websocket sync connections", () => {
   assert.match(csp, /connect-src .*wss:\/\/\*\.clerk\.accounts\.dev/);
 });
 
+test("Content Security Policy allows Clerk CAPTCHA resources", () => {
+  const csp = buildContentSecurityPolicy();
+  assert.match(csp, /script-src .*https:\/\/challenges\.cloudflare\.com/);
+  assert.match(csp, /frame-src .*https:\/\/challenges\.cloudflare\.com/);
+});
+
 test("security headers include CSP and baseline hardening headers", () => {
   const keys = new Set(securityHeaders.map((header) => header.key));
   assert.ok(keys.has("Content-Security-Policy"));
