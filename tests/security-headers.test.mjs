@@ -10,6 +10,11 @@ test("Content Security Policy includes worker-src for Clerk auth workers", () =>
   assert.match(csp, /worker-src 'self' blob:/);
 });
 
+test("Content Security Policy allows Clerk websocket sync connections", () => {
+  const csp = buildContentSecurityPolicy();
+  assert.match(csp, /connect-src .*wss:\/\/\*\.clerk\.accounts\.dev/);
+});
+
 test("security headers include CSP and baseline hardening headers", () => {
   const keys = new Set(securityHeaders.map((header) => header.key));
   assert.ok(keys.has("Content-Security-Policy"));
